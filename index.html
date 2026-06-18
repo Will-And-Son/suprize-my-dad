@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redeem Your Sausage Meal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d4c0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header {
+            color: #d4a574;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .offer-box {
+            background: linear-gradient(135deg, #fff4e6 0%, #ffe8cc 100%);
+            border: 3px dashed #d4a574;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .offer-title {
+            font-size: 24px;
+            color: #8b6f47;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .input-section {
+            margin: 25px 0;
+        }
+        
+        .input-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .input-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #d4a574;
+            border-radius: 8px;
+            text-align: center;
+            letter-spacing: 2px;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s ease;
+        }
+        
+        .input-box:focus {
+            outline: none;
+            background: #f5e6d3;
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+        }
+        
+        .button {
+            background: #d4a574;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            width: 100%;
+        }
+        
+        .button:hover {
+            background: #c19560;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(212, 165, 116, 0.3);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+            display: block;
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+            display: block;
+        }
+        
+        .success-content {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            color: #999;
+            font-size: 12px;
+            margin-top: 30px;
+            line-height: 1.6;
+        }
+        
+        .from {
+            color: #d4a574;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">🍖 REDEEM YOUR MEAL 🍖</div>
+        <div class="subtitle">From Willanson</div>
+        
+        <div class="offer-box">
+            <div class="offer-title">FREE SAUSAGE MEAL</div>
+            <p style="color: #666; margin-bottom: 20px;">Enter your coupon code to redeem your free meal!</p>
+            
+            <div class="input-section">
+                <label class="input-label">Enter Coupon Code:</label>
+                <input 
+                    type="text" 
+                    id="codeInput" 
+                    class="input-box" 
+                    placeholder="Enter code here"
+                    autocomplete="off"
+                >
+            </div>
+            
+            <button class="button" onclick="validateCode()">Redeem Coupon</button>
+            
+            <div id="message" class="message"></div>
+        </div>
+        
+        <div class="from">
+            Happy Father's Day, Dad! 💙
+        </div>
+        
+        <div class="footer">
+            With love,<br>
+            Willanson
+        </div>
+    </div>
+    
+    <script>
+        const correctCode = "50JK21fik2";
+        
+        function validateCode() {
+            const input = document.getElementById("codeInput").value.trim();
+            const message = document.getElementById("message");
+            
+            if (input === correctCode) {
+                message.className = "message success";
+                message.innerHTML = `
+                    <div class="success-content">✓ Code Valid!</div>
+                    <p>Your free sausage meal is confirmed!</p>
+                    <p style="margin-top: 10px; font-size: 12px;">Enjoy your meal, Dad! 🎉</p>
+                `;
+                document.getElementById("codeInput").value = "";
+            } else if (input === "") {
+                message.className = "message error";
+                message.textContent = "Please enter a code";
+            } else {
+                message.className = "message error";
+                message.textContent = "Invalid code. Please try again.";
+                document.getElementById("codeInput").value = "";
+            }
+        }
+        
+        // Allow Enter key to submit
+        document.getElementById("codeInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                validateCode();
+            }
+        });
+    </script>
+</body>
+</html>
